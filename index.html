@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Only You Beauty Studio — Shine Bright. Be Unique.</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        cream: '#f1ebe7',
+        gold: '#bda57a',
+        'gold-light': '#d4c4a8',
+        'gold-dark': '#a08960',
+        charcoal: '#2c2c2c',
+        'charcoal-light': '#4a4a4a',
+        'warm-gray': '#e8dfd8',
+      },
+      fontFamily: {
+        serif: ['Playfair Display', 'serif'],
+        sans: ['Montserrat', 'sans-serif'],
+      },
+    }
+  }
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Montserrat', sans-serif; background: #f1ebe7; color: #2c2c2c; overflow-x: hidden; }
+
+  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .marquee-track { animation: marquee 30s linear infinite; }
+  .marquee-track:hover { animation-play-state: paused; }
+
+  .header-scrolled { background: rgba(241, 235, 231, 0.92) !important; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 1px 20px rgba(0,0,0,0.06); }
+
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.9s cubic-bezier(0.25,1,0.5,1), transform 0.9s cubic-bezier(0.25,1,0.5,1); }
+  .reveal.active { opacity: 1; transform: translateY(0); }
+  .reveal-left { opacity: 0; transform: translateX(-50px); transition: opacity 0.9s cubic-bezier(0.25,1,0.5,1), transform 0.9s cubic-bezier(0.25,1,0.5,1); }
+  .reveal-left.active { opacity: 1; transform: translateX(0); }
+  .reveal-right { opacity: 0; transform: translateX(50px); transition: opacity 0.9s cubic-bezier(0.25,1,0.5,1), transform 0.9s cubic-bezier(0.25,1,0.5,1); }
+  .reveal-right.active { opacity: 1; transform: translateX(0); }
+
+  .btn-gold { background: #bda57a; color: #fff; transition: all 0.4s cubic-bezier(0.25,1,0.5,1); }
+  .btn-gold:hover { background: #a08960; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(189,165,122,0.35); }
+  .btn-outline { border: 1.5px solid #bda57a; color: #bda57a; transition: all 0.4s cubic-bezier(0.25,1,0.5,1); }
+  .btn-outline:hover { background: #bda57a; color: #fff; transform: translateY(-2px); }
+
+  .service-card { transition: all 0.5s cubic-bezier(0.25,1,0.5,1); }
+  .service-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(0,0,0,0.08); }
+  .service-card:hover .service-img { transform: scale(1.05); }
+  .service-img { transition: transform 0.7s cubic-bezier(0.25,1,0.5,1); }
+
+  .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.25,1,0.5,1), padding 0.5s ease; padding-top: 0; padding-bottom: 0; }
+  .faq-answer.open { max-height: 300px; padding-top: 1rem; padding-bottom: 0.5rem; }
+  .faq-icon { transition: transform 0.4s ease; }
+  .faq-icon.open { transform: rotate(45deg); }
+
+  .mobile-menu { transform: translateX(100%); transition: transform 0.5s cubic-bezier(0.25,1,0.5,1); }
+  .mobile-menu.open { transform: translateX(0); }
+  .mobile-overlay { opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+  .mobile-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal-overlay { opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal-content { transform: scale(0.9) translateY(30px); transition: transform 0.5s cubic-bezier(0.25,1,0.5,1); }
+  .modal-overlay.open .modal-content { transform: scale(1) translateY(0); }
+
+  .float-book-btn { writing-mode: vertical-rl; text-orientation: mixed; }
+
+  .gallery-item { overflow: hidden; }
+  .gallery-item img { transition: transform 0.7s cubic-bezier(0.25,1,0.5,1); }
+  .gallery-item:hover img { transform: scale(1.08); }
+
+  .testimonial-card { transition: all 0.5s ease; }
+  .testimonial-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.06); }
+
+  .social-float a { transition: all 0.3s ease; }
+  .social-float a:hover { transform: scale(1.15); }
+
+  .offer-card { transition: all 0.5s ease; }
+  .offer-card:hover { box-shadow: 0 20px 60px rgba(0,0,0,0.08); }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #f1ebe7; }
+  ::-webkit-scrollbar-thumb { background: #bda57a; border-radius: 10px; }
+
+  .form-input:focus { outline: none; border-color: #bda57a; box-shadow: 0 0 0 3px rgba(189,165,122,0.15); }
+
+  .nav-link { position: relative; }
+  .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1.5px; background: #bda57a; transition: width 0.3s ease; }
+  .nav-link:hover::after { width: 100%; }
+
+  .stagger-children > *:nth-child(1) { transition-delay: 0.05s; }
+  .stagger-children > *:nth-child(2) { transition-delay: 0.15s; }
+  .stagger-children > *:nth-child(3) { transition-delay: 0.25s; }
+  .stagger-children > *:nth-child(4) { transition-delay: 0.35s; }
+  .stagger-children > *:nth-child(5) { transition-delay: 0.45s; }
+  .stagger-children > *:nth-child(6) { transition-delay: 0.55s; }
+</style>
+</head>
+<body>
+
+<!-- ===================== TOP MARQUEE BAR ===================== -->
+<div class="bg-gold text-white text-xs font-sans font-medium tracking-widest uppercase py-2 overflow-hidden relative z-50">
+  <div class="marquee-track flex whitespace-nowrap" style="width: max-content;">
+    <span class="mx-12 flex items-center gap-2"><span class="iconify inline" data-icon="mdi:diamond-stone" data-width="12"></span> Premium Beauty Experience in Zurich</span>
+    <span class="mx-12 flex items-center gap-2"><span class="iconify inline" data-icon="mdi:diamond-stone" data-width="12"></span> Shine Bright. Be Unique.</span>
+    <span class="mx-12 flex items-center gap-2"><span class="iconify inline" data-icon="mdi:diamond-stone" data-width="12"></span> Book Your Appointment Today</span>
+    <span class="mx-12 flex items-center gap-2"><span class="iconify inline" data-icon="mdi:diamond-stone" data-width="12"></span> Luxury Treatments for Every Skin</span>
+    <span class="mx-12 flex items-center gap-2"><span class="iconify inline" data-icon="mdi:diamond-stone" data-width="12"></span> Premium Beauty Experience in Zurich</span>
+    <span class="mx-12 flex items-center gap-2"><span class="iconify inline" data-icon="mdi:diamond-stone" data-width="12"></span> Shine Bright. Be Unique.</span>
+    <span class="mx-12 flex items-center gap-2"><span class="iconify inline" data-icon="mdi:diamond-stone" data-width="12"></span> Book Your Appointment Today</span>
+    <span class="mx-12 flex items-center gap-2"><span class="iconify inline" data-icon="mdi:diamond-stone" data-width="12"></span> Luxury Treatments for Every Skin</span>
+  </div>
+</div>
+
+<!-- ===================== HEADER ===================== -->
+<header id="mainHeader" class="fixed top-8 left-0 w-full z-40 transition-all duration-500" style="top: 32px;">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="flex items-center justify-between py-4">
+      <a href="#" class="flex items-center gap-2 z-50">
+        <span class="iconify text-gold" data-icon="mdi:diamond-stone" data-width="24"></span>
+        <div class="leading-tight">
+          <span class="font-serif text-xl font-semibold tracking-tight text-charcoal block">Only You</span>
+          <span class="text-[9px] font-sans font-medium tracking-[0.3em] uppercase text-gold-dark">Beauty Studio</span>
+        </div>
+      </a>
+      <nav class="hidden lg:flex items-center gap-10">
+        <a href="#hero" class="nav-link text-sm font-medium tracking-wide text-charcoal hover:text-gold-dark transition-colors">Home</a>
+        <a href="#about" class="nav-link text-sm font-medium tracking-wide text-charcoal hover:text-gold-dark transition-colors">Our Story</a>
+        <a href="#gallery" class="nav-link text-sm font-medium tracking-wide text-charcoal hover:text-gold-dark transition-colors">Gallery</a>
+        <a href="#offers" class="nav-link text-sm font-medium tracking-wide text-charcoal hover:text-gold-dark transition-colors">Special Offers</a>
+        <a href="#contact" class="nav-link text-sm font-medium tracking-wide text-charcoal hover:text-gold-dark transition-colors">Contact Us</a>
+      </nav>
+      <div class="hidden lg:flex items-center gap-5">
+        <button class="text-xs font-semibold tracking-widest uppercase text-charcoal-light hover:text-gold-dark transition-colors">EN</button>
+        <a href="#" onclick="openModal(event)" class="btn-gold text-xs font-semibold tracking-widest uppercase px-7 py-3 rounded-sm">Reservation</a>
+      </div>
+      <button id="hamburgerBtn" onclick="toggleMobileMenu()" class="lg:hidden z-50 w-10 h-10 flex flex-col items-center justify-center gap-1.5">
+        <span id="ham1" class="block w-6 h-[1.5px] bg-charcoal transition-all duration-300 origin-center"></span>
+        <span id="ham2" class="block w-6 h-[1.5px] bg-charcoal transition-all duration-300"></span>
+        <span id="ham3" class="block w-4 h-[1.5px] bg-charcoal transition-all duration-300 origin-center ml-auto"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== MOBILE MENU ===================== -->
+<div id="mobileOverlay" class="mobile-overlay fixed inset-0 bg-black/40 z-40" onclick="toggleMobileMenu()"></div>
+<div id="mobileMenu" class="mobile-menu fixed top-0 right-0 h-full w-[85%] max-w-sm bg-cream shadow-2xl" style="z-index: 45;">
+  <div class="flex flex-col justify-center h-full px-10">
+    <nav class="flex flex-col gap-6">
+      <a href="#hero" onclick="toggleMobileMenu()" class="font-serif text-3xl text-charcoal hover:text-gold transition-colors">Home</a>
+      <a href="#about" onclick="toggleMobileMenu()" class="font-serif text-3xl text-charcoal hover:text-gold transition-colors">Our Story</a>
+      <a href="#services" onclick="toggleMobileMenu()" class="font-serif text-3xl text-charcoal hover:text-gold transition-colors">Services</a>
+      <a href="#gallery" onclick="toggleMobileMenu()" class="font-serif text-3xl text-charcoal hover:text-gold transition-colors">Gallery</a>
+      <a href="#offers" onclick="toggleMobileMenu()" class="font-serif text-3xl text-charcoal hover:text-gold transition-colors">Special Offers</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="font-serif text-3xl text-charcoal hover:text-gold transition-colors">Contact Us</a>
+    </nav>
+    <div class="mt-12 pt-8 border-t border-gold-light/40">
+      <a href="#" onclick="openModal(event); toggleMobileMenu();" class="btn-gold block text-center text-sm font-semibold tracking-widest uppercase px-7 py-4 rounded-sm">Reservation</a>
+    </div>
+    <div class="mt-8 flex items-center gap-4">
+      <button class="text-xs font-semibold tracking-widest uppercase text-gold">EN</button>
+      <span class="text-gold-light">|</span>
+      <button class="text-xs font-semibold tracking-widest uppercase text-charcoal-light">DE</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== HERO SECTION ===================== -->
+<section id="hero" class="relative min-h-screen flex items-center overflow-hidden">
+  <div class="absolute inset-0">
+    <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=1920&h=1080&fit=crop&q=80" alt="Beauty close-up face with flawless makeup" class="w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-r from-charcoal/70 via-charcoal/40 to-transparent"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/30 to-transparent"></div>
+  </div>
+  <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 w-full pt-40 pb-20 lg:pt-48 lg:pb-32">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="reveal">
+        <div class="flex items-center gap-3 mb-8">
+          <div class="w-12 h-[1px] bg-gold"></div>
+          <span class="text-gold text-xs font-semibold tracking-[0.3em] uppercase font-sans">Premium Beauty Studio</span>
+        </div>
+        <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl xl:text-8xl text-white leading-[1.05] tracking-tight mb-6">
+          Shine<br>Bright.<br><span class="text-gold-light italic font-normal">Be Unique.</span>
+        </h1>
+        <p class="text-white/70 text-base lg:text-lg font-light leading-relaxed max-w-md mb-10 font-sans">
+          Discover a sanctuary of beauty and relaxation in the heart of Zurich, where every detail is crafted around you.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#" onclick="openModal(event)" class="btn-gold text-sm font-semibold tracking-widest uppercase px-8 py-4 rounded-sm inline-flex items-center gap-2">
+            Book Now <span class="iconify" data-icon="mdi:arrow-right" data-width="16"></span>
+          </a>
+          <a href="#about" class="btn-outline text-sm font-semibold tracking-widest uppercase px-8 py-4 rounded-sm border-white/30 text-white hover:bg-white hover:text-charcoal inline-flex items-center gap-2" style="border-color: rgba(255,255,255,0.3);">
+            Our Story
+          </a>
+        </div>
+      </div>
+      <div class="hidden lg:flex justify-end items-center reveal" style="transition-delay: 0.3s;">
+        <div class="relative w-full max-w-md">
+          <div class="relative z-10 rounded-lg overflow-hidden shadow-2xl" style="aspect-ratio: 3/4;">
+            <img src="https://images.unsplash.com/photo-1487412912498-0447578fcca8?w=600&h=800&fit=crop&q=80" alt="Woman receiving luxury facial beauty treatment" class="w-full h-full object-cover">
+          </div>
+          <div class="absolute -bottom-8 -left-12 z-20 w-48 h-64 rounded-lg overflow-hidden shadow-xl border-4 border-cream">
+            <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400&h=550&fit=crop&q=80" alt="Gel nail art manicure close-up" class="w-full h-full object-cover">
+          </div>
+          <div class="absolute -top-6 -right-6 z-0 w-32 h-32 rounded-full bg-gold/20 blur-2xl"></div>
+          <div class="absolute bottom-0 right-0 w-24 h-24 rounded-full bg-gold/10 blur-xl"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2">
+    <span class="text-white/50 text-[10px] tracking-[0.3em] uppercase font-sans">Scroll</span>
+    <div class="w-[1px] h-8 bg-white/30 relative overflow-hidden">
+      <div class="w-full h-3 bg-gold absolute top-0 animate-bounce"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WELCOME / ABOUT ===================== -->
+<section id="about" class="py-24 lg:py-36 bg-cream">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+      <div class="reveal-left relative">
+        <div class="grid grid-cols-2 gap-4">
+          <div class="rounded-lg overflow-hidden" style="aspect-ratio: 3/4;">
+            <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=500&h=670&fit=crop&q=80" alt="Modern beauty salon interior with elegant decor" class="w-full h-full object-cover">
+          </div>
+          <div class="rounded-lg overflow-hidden mt-12" style="aspect-ratio: 3/4;">
+            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=500&h=670&fit=crop&q=80" alt="Salon styling station with professional products" class="w-full h-full object-cover">
+          </div>
+        </div>
+        <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 bg-gold text-white text-xs font-semibold tracking-widest uppercase px-8 py-3 rounded-sm shadow-lg">
+          Est. 2018
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-[1px] bg-gold"></div>
+          <span class="text-gold text-xs font-semibold tracking-[0.3em] uppercase font-sans">About Us</span>
+        </div>
+        <h2 class="font-serif text-4xl lg:text-5xl text-charcoal leading-tight tracking-tight mb-8">
+          Welcome to<br><span class="italic text-gold-dark">"Only You"</span> Studio
+        </h2>
+        <p class="text-charcoal-light text-base lg:text-lg font-light leading-relaxed mb-6">
+          Nestled in the elegant heart of Zurich, Only You Beauty Studio is your personal sanctuary for premium beauty treatments. We believe that true beauty is unique to every individual — and our mission is to help you discover and express yours.
+        </p>
+        <p class="text-charcoal-light text-base font-light leading-relaxed mb-10">
+          From the moment you step through our doors, you'll be enveloped in a calming atmosphere designed to rejuvenate both body and mind. Our team of certified professionals combines artistry with precision, using only the finest products and latest techniques.
+        </p>
+        <div class="flex items-center gap-8 mb-10">
+          <div>
+            <span class="font-serif text-3xl text-gold font-semibold">7+</span>
+            <p class="text-xs text-charcoal-light tracking-wide uppercase mt-1">Years Experience</p>
+          </div>
+          <div class="w-[1px] h-12 bg-gold-light/50"></div>
+          <div>
+            <span class="font-serif text-3xl text-gold font-semibold">5K+</span>
+            <p class="text-xs text-charcoal-light tracking-wide uppercase mt-1">Happy Clients</p>
+          </div>
+          <div class="w-[1px] h-12 bg-gold-light/50"></div>
+          <div>
+            <span class="font-serif text-3xl text-gold font-semibold">15+</span>
+            <p class="text-xs text-charcoal-light tracking-wide uppercase mt-1">Expert Staff</p>
+          </div>
+        </div>
+        <a href="#services" class="btn-gold text-sm font-semibold tracking-widest uppercase px-8 py-4 rounded-sm inline-flex items-center gap-2">
+          Explore Services <span class="iconify" data-icon="mdi:arrow-right" data-width="16"></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== OUR SERVICES (6 CARDS) ===================== -->
+<section id="services" class="py-24 lg:py-36 bg-white">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="text-center mb-16 reveal">
+      <div class="flex items-center justify-center gap-3 mb-6">
+        <div class="w-10 h-[1px] bg-gold"></div>
+        <span class="text-gold text-xs font-semibold tracking-[0.3em] uppercase font-sans">What We Do</span>
+        <div class="w-10 h-[1px] bg-gold"></div>
+      </div>
+      <h2 class="font-serif text-4xl lg:text-5xl text-charcoal leading-tight tracking-tight">Our Services</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 stagger-children">
+
+      <!-- Service 1: Manicure -->
+      <div class="service-card bg-cream rounded-lg overflow-hidden reveal">
+        <div class="overflow-hidden" style="aspect-ratio: 4/3;">
+          <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&h=450&fit=crop&q=80" alt="Professional gel manicure with nail art design" class="service-img w-full h-full object-cover">
+        </div>
+        <div class="p-7">
+          <h3 class="font-serif text-xl text-charcoal mb-3">Manicure</h3>
+          <p class="text-charcoal-light text-sm font-light leading-relaxed mb-5">Expert nail care with premium polishes, gel finishes, and artistic designs tailored to your personal style.</p>
+          <a href="#" onclick="openModal(event)" class="text-gold-dark text-xs font-semibold tracking-widest uppercase inline-flex items-center gap-2 hover:gap-3 transition-all">
+            Book Now <span class="iconify" data-icon="mdi:arrow-right" data-width="14"></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Service 2: Pedicure -->
+      <div class="service-card bg-cream rounded-lg overflow-hidden reveal">
+        <div class="overflow-hidden" style="aspect-ratio: 4/3;">
+          <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=600&h=450&fit=crop&q=80" alt="Luxury pedicure foot spa treatment" class="service-img w-full h-full object-cover">
+        </div>
+        <div class="p-7">
+          <h3 class="font-serif text-xl text-charcoal mb-3">Pedicure</h3>
+          <p class="text-charcoal-light text-sm font-light leading-relaxed mb-5">Luxurious foot treatments including exfoliation, deep massage, and flawless polish application for total relaxation.</p>
+          <a href="#" onclick="openModal(event)" class="text-gold-dark text-xs font-semibold tracking-widest uppercase inline-flex items-center gap-2 hover:gap-3 transition-all">
+            Book Now <span class="iconify" data-icon="mdi:arrow-right" data-width="14"></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Service 3: Brows & Lashes -->
+      <div class="service-card bg-cream rounded-lg overflow-hidden reveal">
+        <div class="overflow-hidden" style="aspect-ratio: 4/3;">
+          <img src="brown.jpg" alt="Professional eyebrow shaping and tinting" class="service-img w-full h-full object-cover">
+        </div>
+        <div class="p-7">
+          <h3 class="font-serif text-xl text-charcoal mb-3">Brows & Lashes</h3>
+          <p class="text-charcoal-light text-sm font-light leading-relaxed mb-5">Sculpted brows and voluminous lashes using lamination, tinting, and extension techniques for a defined look.</p>
+          <a href="#" onclick="openModal(event)" class="text-gold-dark text-xs font-semibold tracking-widest uppercase inline-flex items-center gap-2 hover:gap-3 transition-all">
+            Book Now <span class="iconify" data-icon="mdi:arrow-right" data-width="14"></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Service 4: Facial Treatment -->
+      <div class="service-card bg-cream rounded-lg overflow-hidden reveal">
+        <div class="overflow-hidden" style="aspect-ratio: 4/3;">
+          <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&h=450&fit=crop&q=80" alt="Relaxing facial massage treatment with oils" class="service-img w-full h-full object-cover">
+        </div>
+        <div class="p-7">
+          <h3 class="font-serif text-xl text-charcoal mb-3">Facial Treatment</h3>
+          <p class="text-charcoal-light text-sm font-light leading-relaxed mb-5">Rejuvenating facials with premium serums and masks, deeply cleansing and hydrating your skin for a radiant glow.</p>
+          <a href="#" onclick="openModal(event)" class="text-gold-dark text-xs font-semibold tracking-widest uppercase inline-flex items-center gap-2 hover:gap-3 transition-all">
+            Book Now <span class="iconify" data-icon="mdi:arrow-right" data-width="14"></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Service 5: Hair Styling -->
+      <div class="service-card bg-cream rounded-lg overflow-hidden reveal">
+        <div class="overflow-hidden" style="aspect-ratio: 4/3;">
+          <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=600&h=450&fit=crop&q=80" alt="Professional hair styling and blowout service" class="service-img w-full h-full object-cover">
+        </div>
+        <div class="p-7">
+          <h3 class="font-serif text-xl text-charcoal mb-3">Hair Styling</h3>
+          <p class="text-charcoal-light text-sm font-light leading-relaxed mb-5">From elegant updos to effortless blowouts, our stylists create the perfect look for any occasion or everyday luxury.</p>
+          <a href="#" onclick="openModal(event)" class="text-gold-dark text-xs font-semibold tracking-widest uppercase inline-flex items-center gap-2 hover:gap-3 transition-all">
+            Book Now <span class="iconify" data-icon="mdi:arrow-right" data-width="14"></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Service 6: Makeup Artistry -->
+      <div class="service-card bg-cream rounded-lg overflow-hidden reveal">
+        <div class="overflow-hidden" style="aspect-ratio: 4/3;">
+          <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&h=450&fit=crop&q=80" alt="Professional makeup application with beauty brushes" class="service-img w-full h-full object-cover">
+        </div>
+        <div class="p-7">
+          <h3 class="font-serif text-xl text-charcoal mb-3">Makeup Artistry</h3>
+          <p class="text-charcoal-light text-sm font-light leading-relaxed mb-5">Bespoke makeup looks from natural daytime radiance to glamorous evening styles, using high-end cosmetic products.</p>
+          <a href="#" onclick="openModal(event)" class="text-gold-dark text-xs font-semibold tracking-widest uppercase inline-flex items-center gap-2 hover:gap-3 transition-all">
+            Book Now <span class="iconify" data-icon="mdi:arrow-right" data-width="14"></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SUPER SPECIALITIES ===================== -->
+<section class="py-24 lg:py-36 bg-cream">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="text-center mb-16 reveal">
+      <div class="flex items-center justify-center gap-3 mb-6">
+        <div class="w-10 h-[1px] bg-gold"></div>
+        <span class="text-gold text-xs font-semibold tracking-[0.3em] uppercase font-sans">Advanced Treatments</span>
+        <div class="w-10 h-[1px] bg-gold"></div>
+      </div>
+      <h2 class="font-serif text-4xl lg:text-5xl text-charcoal leading-tight tracking-tight">Super Specialities</h2>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-10">
+      <!-- Speciality 1 -->
+      <div class="offer-card bg-white rounded-xl overflow-hidden reveal-left">
+        <div class="grid sm:grid-cols-2">
+          <div class="overflow-hidden" style="aspect-ratio: 1/1;">
+            <img src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?w=600&h=600&fit=crop&q=80" alt="Close-up eyelash extension application" class="w-full h-full object-cover">
+          </div>
+          <div class="p-8 lg:p-10 flex flex-col justify-center">
+            <span class="text-gold text-[10px] font-semibold tracking-[0.3em] uppercase mb-3">Premium Treatment</span>
+            <h3 class="font-serif text-2xl text-charcoal mb-4">Eyelash Extensions</h3>
+            <p class="text-charcoal-light text-sm font-light leading-relaxed mb-6">Experience the art of voluminous lashes with our hand-crafted extension techniques. From classic to mega volume, each set is customized for your natural eye shape.</p>
+            <ul class="space-y-2 mb-6">
+              <li class="flex items-center gap-2 text-sm text-charcoal-light"><span class="iconify text-gold" data-icon="mdi:check-circle" data-width="16"></span> Classic & Volume Sets</li>
+              <li class="flex items-center gap-2 text-sm text-charcoal-light"><span class="iconify text-gold" data-icon="mdi:check-circle" data-width="16"></span> Lash Lamination</li>
+              <li class="flex items-center gap-2 text-sm text-charcoal-light"><span class="iconify text-gold" data-icon="mdi:check-circle" data-width="16"></span> Lash Lift & Tint</li>
+            </ul>
+            <a href="#" onclick="openModal(event)" class="btn-gold text-xs font-semibold tracking-widest uppercase px-6 py-3 rounded-sm inline-flex items-center gap-2 self-start">
+              Book Now <span class="iconify" data-icon="mdi:arrow-right" data-width="14"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <!-- Speciality 2 -->
+      <div class="offer-card bg-white rounded-xl overflow-hidden reveal-right">
+        <div class="grid sm:grid-cols-2">
+          <div class="overflow-hidden" style="aspect-ratio: 1/1;">
+            <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600&h=600&fit=crop&q=80" alt="Professional laser hair removal treatment session" class="w-full h-full object-cover">
+          </div>
+          <div class="p-8 lg:p-10 flex flex-col justify-center">
+            <span class="text-gold text-[10px] font-semibold tracking-[0.3em] uppercase mb-3">Advanced Technology</span>
+            <h3 class="font-serif text-2xl text-charcoal mb-4">Laser Hair Removal</h3>
+            <p class="text-charcoal-light text-sm font-light leading-relaxed mb-6">State-of-the-art laser technology for smooth, hair-free skin. Safe, effective, and virtually painless treatments for all skin types.</p>
+            <ul class="space-y-2 mb-6">
+              <li class="flex items-center gap-2 text-sm text-charcoal-light"><span class="iconify text-gold" data-icon="mdi:check-circle" data-width="16"></span> FDA-Approved Technology</li>
+              <li class="flex items-center gap-2 text-sm text-charcoal-light"><span class="iconify text-gold" data-icon="mdi:check-circle" data-width="16"></span> All Skin Types Safe</li>
+              <li class="flex items-center gap-2 text-sm text-charcoal-light"><span class="iconify text-gold" data-icon="mdi:check-circle" data-width="16"></span> Lasting Results</li>
+            </ul>
+            <a href="#" onclick="openModal(event)" class="btn-gold text-xs font-semibold tracking-widest uppercase px-6 py-3 rounded-sm inline-flex items-center gap-2 self-start">
+              Book Now <span class="iconify" data-icon="mdi:arrow-right" data-width="14"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SPECIAL OFFER BANNER 1 ===================== -->
+<section id="offers" class="py-24 lg:py-36 bg-white">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="offer-card bg-cream rounded-2xl overflow-hidden reveal">
+      <div class="grid lg:grid-cols-2">
+        <div class="overflow-hidden" style="min-height: 350px;">
+          <img src="laser_removal.webp" alt="Advanced laser beauty treatment on skin" class="w-full h-full object-cover">
+        </div>
+        <div class="p-10 lg:p-16 flex flex-col justify-center">
+          <span class="text-gold text-xs font-semibold tracking-[0.3em] uppercase mb-4">Limited Time Offer</span>
+          <div class="flex items-baseline gap-3 mb-4">
+            <span class="font-serif text-6xl lg:text-7xl text-gold font-bold">20%</span>
+            <span class="font-serif text-2xl text-charcoal-light italic">OFF</span>
+          </div>
+          <h3 class="font-serif text-3xl lg:text-4xl text-charcoal leading-tight mb-4">Ultimate Laser Hair Removal Packages</h3>
+          <p class="text-charcoal-light text-base font-light leading-relaxed mb-8">Experience our most popular treatment at an exceptional price. Full-body and targeted area packages available for a limited time only.</p>
+          <a href="#" onclick="openModal(event)" class="btn-gold text-sm font-semibold tracking-widest uppercase px-8 py-4 rounded-sm inline-flex items-center gap-2 self-start">
+            Claim Offer <span class="iconify" data-icon="mdi:arrow-right" data-width="16"></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SPECIAL OFFER BANNER 2 ===================== -->
+<section class="pb-24 lg:pb-36 bg-white">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="offer-card bg-charcoal rounded-2xl overflow-hidden reveal">
+      <div class="grid lg:grid-cols-2">
+        <div class="overflow-hidden" style="min-height: 350px;">
+          <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=800&h=500&fit=crop&q=80" alt="Woman receiving relaxing spa facial mask treatment" class="w-full h-full object-cover">
+        </div>
+        <div class="p-10 lg:p-16 flex flex-col justify-center">
+          <span class="text-gold text-xs font-semibold tracking-[0.3em] uppercase mb-4">Super Offer</span>
+          <div class="flex items-baseline gap-3 mb-4">
+            <span class="font-serif text-6xl lg:text-7xl text-gold font-bold">25%</span>
+            <span class="font-serif text-2xl text-white/60 italic">Extra Value</span>
+          </div>
+          <h3 class="font-serif text-3xl lg:text-4xl text-white leading-tight mb-4">Hair Removal Service</h3>
+          <p class="text-white/60 text-base font-light leading-relaxed mb-4">8 Sessions for the price of 6! Get the smooth, flawless skin you deserve with our premium hair removal treatment package.</p>
+          <div class="inline-flex items-center gap-3 bg-white/10 rounded-sm px-5 py-3 mb-8">
+            <span class="text-white line-through text-sm">CHF 1,200</span>
+            <span class="text-gold font-serif text-2xl font-semibold">CHF 900</span>
+          </div>
+          <div>
+            <a href="#" onclick="openModal(event)" class="btn-gold text-sm font-semibold tracking-widest uppercase px-8 py-4 rounded-sm inline-flex items-center gap-2">
+              Book Package <span class="iconify" data-icon="mdi:arrow-right" data-width="16"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WHY CHOOSE US ===================== -->
+<section class="py-24 lg:py-36 bg-cream">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+      <div class="reveal-left">
+        <div class="relative rounded-2xl overflow-hidden" style="aspect-ratio: 4/5;">
+          <img src="why-choose.jpg"Elegant salon interior with styling chairs and mirrors" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/40 to-transparent"></div>
+          <div class="absolute bottom-8 left-8 right-8">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="iconify text-gold" data-icon="mdi:star" data-width="20"></span>
+              <span class="iconify text-gold" data-icon="mdi:star" data-width="20"></span>
+              <span class="iconify text-gold" data-icon="mdi:star" data-width="20"></span>
+              <span class="iconify text-gold" data-icon="mdi:star" data-width="20"></span>
+              <span class="iconify text-gold" data-icon="mdi:star" data-width="20"></span>
+            </div>
+            <p class="text-white font-serif text-lg">"Absolutely the best beauty experience in Zurich."</p>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-[1px] bg-gold"></div>
+          <span class="text-gold text-xs font-semibold tracking-[0.3em] uppercase font-sans">Why Us</span>
+        </div>
+        <h2 class="font-serif text-4xl lg:text-5xl text-charcoal leading-tight tracking-tight mb-10">Why Choose<br><span class="italic text-gold-dark">Only You</span></h2>
+        <div class="grid sm:grid-cols-2 gap-6 mb-10">
+          <div class="bg-white rounded-lg p-6 hover:shadow-lg transition-shadow duration-300">
+            <div class="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mb-4">
+              <span class="iconify text-gold" data-icon="mdi:star-four-points" data-width="22"></span>
+            </div>
+            <h4 class="font-serif text-lg text-charcoal mb-2">Outstanding Quality</h4>
+            <p class="text-charcoal-light text-sm font-light leading-relaxed">Premium products and meticulous techniques for flawless results every time.</p>
+          </div>
+          <div class="bg-white rounded-lg p-6 hover:shadow-lg transition-shadow duration-300">
+            <div class="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mb-4">
+              <span class="iconify text-gold" data-icon="mdi:spa" data-width="22"></span>
+            </div>
+            <h4 class="font-serif text-lg text-charcoal mb-2">Relax & Recharge</h4>
+            <p class="text-charcoal-light text-sm font-light leading-relaxed">A calming sanctuary designed to melt away stress and rejuvenate your spirit.</p>
+          </div>
+          <div class="bg-white rounded-lg p-6 hover:shadow-lg transition-shadow duration-300">
+            <div class="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mb-4">
+              <span class="iconify text-gold" data-icon="mdi:shield-check" data-width="22"></span>
+            </div>
+            <h4 class="font-serif text-lg text-charcoal mb-2">Your Safety First</h4>
+            <p class="text-charcoal-light text-sm font-light leading-relaxed">Hygiene protocols and certified equipment ensure your wellbeing at all times.</p>
+          </div>
+          <div class="bg-white rounded-lg p-6 hover:shadow-lg transition-shadow duration-300">
+            <div class="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mb-4">
+              <span class="iconify text-gold" data-icon="mdi:account-heart" data-width="22"></span>
+            </div>
+            <h4 class="font-serif text-lg text-charcoal mb-2">Customized for You</h4>
+            <p class="text-charcoal-light text-sm font-light leading-relaxed">Every treatment plan is tailored to your unique needs, skin type, and preferences.</p>
+          </div>
+        </div>
+        <a href="#contact" class="btn-outline text-sm font-semibold tracking-widest uppercase px-8 py-4 rounded-sm inline-flex items-center gap-2">
+          Contact Us <span class="iconify" data-icon="mdi:arrow-right" data-width="16"></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section class="py-24 lg:py-36 bg-white">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="text-center mb-16 reveal">
+      <div class="flex items-center justify-center gap-3 mb-6">
+        <div class="w-10 h-[1px] bg-gold"></div>
+        <span class="text-gold text-xs font-semibold tracking-[0.3em] uppercase font-sans">Testimonials</span>
+        <div class="w-10 h-[1px] bg-gold"></div>
+      </div>
+      <h2 class="font-serif text-4xl lg:text-5xl text-charcoal leading-tight tracking-tight">What Our Clients Say</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8 stagger-children">
+      <div class="testimonial-card bg-cream rounded-xl p-8 lg:p-10 text-center reveal">
+        <div class="flex justify-center gap-1 mb-6">
+          <span class="iconify text-gold" data-icon="mdi:star" data-width="18"></span>
+          <span class="iconify text-gold" data-icon="mdi:star" data-width="18"></span>
+          <span class="iconify text-gold" data-icon="mdi:star" data-width="18"></span>
+          <span class="iconify text-gold" data-icon="mdi:star" data-width="18"></span>
+          <span class="iconify text-gold" data-icon="mdi:star" data-width="18"></span>
+        </div>
+        <p class="font-serif text-lg text-charcoal italic leading-relaxed mb-6">"The most professional lash extensions I've ever had. The team truly understands what 'Only You' means — every detail was perfect."</p>
+        <div class="w-10 h-[1px] bg-gold-light mx-auto mb-4"></div>
+        <p class="font-sans text-sm font-semibold text-charcoal tracking-wide">Sophia M.</p>
+        <p class="text-xs text-charcoal-light mt-1">Eyelash Extensions</p>
+      </div>
+      <div class="testimonial-card bg-cream rounded-xl p-8 lg:p-10 text-center reveal">
+        <div class="flex justify-center gap-1 mb-6">
+          <span class="iconify text-gold" data-icon="mdi:star" data-width="18"></span>
+          <span class="iconify text-gold" data-icon="mdi:star" data-width="18"></span>
+          <span class="iconify text-gold" data-icon="mdi:star" data-width="18"></span>
+          <span class="iconify text-gold" data-icon="mdi:star" data-width="18"></span>
+          <span class="iconify text-gold" data-icon="mdi:star" data-width="18"></span>
+        </div>
+        <p class="font-serif text-lg text-charcoal italic leading-relaxed mb-6">"I was nervous about laser treatment, but the staff made me feel completely at ease. Incredible results after just three sessions."</p>
+        <div class="w-10 h-[1px] bg-gold-light mx-auto mb-4"></div>
+        <p class="font-sans text-sm font-semibold text-charcoal tracking-wide">Elena K.</p>
+        <p class="text-xs text-charcoal-light mt-1">Laser Hair Removal</p>
+      </div>
+      <div class="testimonial-card bg-cream rounded-xl p-8 lg:p-10 text-center reveal">
+        <div class="flex justify-center gap-1 mb-6">
+          <span class="iconify text-gold" data-icon="mdi:star" data-width="18"></span>
+          <span class="iconify text-gold" data-icon="mdi:star" data-width="18"></span>
+          <span class="iconify text-gold" data-icon="mdi:star" data-width="18"></span>
+          <span class="iconify text-gold" data-icon="mdi:star" data-width="18"></span>
+          <span class="iconify text-gold" data-icon="mdi:star" data-width="18"></span>
+        </div>
+        <p class="font-serif text-lg text-charcoal italic leading-relaxed mb-6">"The atmosphere is absolutely divine. My gel manicure lasted over three weeks! I won't go anywhere else in Zurich."</p>
+        <div class="w-10 h-[1px] bg-gold-light mx-auto mb-4"></div>
+        <p class="font-sans text-sm font-semibold text-charcoal tracking-wide">Anna L.</p>
+        <p class="text-xs text-charcoal-light mt-1">Gel Manicure</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GALLERY ===================== -->
+<section id="gallery" class="py-24 lg:py-36 bg-cream">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="text-center mb-16 reveal">
+      <div class="flex items-center justify-center gap-3 mb-6">
+        <div class="w-10 h-[1px] bg-gold"></div>
+        <span class="text-gold text-xs font-semibold tracking-[0.3em] uppercase font-sans">Our Work</span>
+        <div class="w-10 h-[1px] bg-gold"></div>
+      </div>
+      <h2 class="font-serif text-4xl lg:text-5xl text-charcoal leading-tight tracking-tight">Gallery</h2>
+    </div>
+    <div class="columns-2 lg:columns-3 gap-4 space-y-4 reveal">
+      <div class="gallery-item rounded-lg overflow-hidden break-inside-avoid">
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&h=800&fit=crop&q=80" alt="Colorful nail art manicure design" class="w-full">
+      </div>
+      <div class="gallery-item rounded-lg overflow-hidden break-inside-avoid">
+        <img src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?w=600&h=500&fit=crop&q=80" alt="Detailed eyelash extension close-up" class="w-full">
+      </div>
+      <div class="gallery-item rounded-lg overflow-hidden break-inside-avoid">
+        <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&h=700&fit=crop&q=80" alt="Modern salon interior with ambient lighting" class="w-full">
+      </div>
+      <div class="gallery-item rounded-lg overflow-hidden break-inside-avoid">
+        <img src="brown.jpg" alt="Eyebrow shaping and definition treatment" class="w-full">
+      </div>
+      <div class="gallery-item rounded-lg overflow-hidden break-inside-avoid">
+        <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=600&h=900&fit=crop&q=80" alt="Relaxing facial spa mask application" class="w-full">
+      </div>
+      <div class="gallery-item rounded-lg overflow-hidden break-inside-avoid">
+        <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=600&h=500&fit=crop&q=80" alt="Flawless makeup look close-up portrait" class="w-full">
+      </div>
+      <div class="gallery-item rounded-lg overflow-hidden break-inside-avoid">
+        <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600&h=750&fit=crop&q=80" alt="Professional laser treatment session" class="w-full">
+      </div>
+      <div class="gallery-item rounded-lg overflow-hidden break-inside-avoid">
+        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&h=550&fit=crop&q=80" alt="Hands receiving luxurious manicure treatment" class="w-full">
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ & BOOKING ===================== -->
+<section id="contact" class="py-24 lg:py-36 bg-white">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid lg:grid-cols-2 gap-16 lg:gap-20">
+      <!-- FAQ -->
+      <div class="reveal-left">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-[1px] bg-gold"></div>
+          <span class="text-gold text-xs font-semibold tracking-[0.3em] uppercase font-sans">FAQ</span>
+        </div>
+        <h2 class="font-serif text-4xl lg:text-5xl text-charcoal leading-tight tracking-tight mb-10">Frequently Asked<br>Questions</h2>
+        <div class="space-y-0">
+          <div class="border-b border-gold-light/30">
+            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between py-5 text-left">
+              <span class="font-sans text-base font-medium text-charcoal pr-4">How do I book an appointment?</span>
+              <span class="faq-icon text-gold text-2xl font-light flex-shrink-0">+</span>
+            </button>
+            <div class="faq-answer">
+              <p class="text-charcoal-light text-sm font-light leading-relaxed pb-5">You can book an appointment by clicking any "Book Now" button on our website, calling us directly, or sending a WhatsApp message. We'll confirm your appointment within 30 minutes.</p>
+            </div>
+          </div>
+          <div class="border-b border-gold-light/30">
+            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between py-5 text-left">
+              <span class="font-sans text-base font-medium text-charcoal pr-4">Is laser hair removal safe for all skin types?</span>
+              <span class="faq-icon text-gold text-2xl font-light flex-shrink-0">+</span>
+            </button>
+            <div class="faq-answer">
+              <p class="text-charcoal-light text-sm font-light leading-relaxed pb-5">Yes! We use FDA-approved laser technology that is safe for all skin types and tones. During your initial consultation, our specialists will assess your skin and customize the treatment plan.</p>
+            </div>
+          </div>
+          <div class="border-b border-gold-light/30">
+            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between py-5 text-left">
+              <span class="font-sans text-base font-medium text-charcoal pr-4">What is the cancellation policy?</span>
+              <span class="faq-icon text-gold text-2xl font-light flex-shrink-0">+</span>
+            </button>
+            <div class="faq-answer">
+              <p class="text-charcoal-light text-sm font-light leading-relaxed pb-5">We kindly ask for at least 24 hours' notice for cancellations or rescheduling. Late cancellations may be subject to a 50% service charge.</p>
+            </div>
+          </div>
+          <div class="border-b border-gold-light/30">
+            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between py-5 text-left">
+              <span class="font-sans text-base font-medium text-charcoal pr-4">How long do lash extensions last?</span>
+              <span class="faq-icon text-gold text-2xl font-light flex-shrink-0">+</span>
+            </button>
+            <div class="faq-answer">
+              <p class="text-charcoal-light text-sm font-light leading-relaxed pb-5">Our premium lash extensions typically last 4-6 weeks depending on your natural lash cycle and aftercare. We recommend touch-ups every 2-3 weeks for optimal fullness.</p>
+            </div>
+          </div>
+          <div class="border-b border-gold-light/30">
+            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between py-5 text-left">
+              <span class="font-sans text-base font-medium text-charcoal pr-4">Do you offer gift cards?</span>
+              <span class="faq-icon text-gold text-2xl font-light flex-shrink-0">+</span>
+            </button>
+            <div class="faq-answer">
+              <p class="text-charcoal-light text-sm font-light leading-relaxed pb-5">Absolutely! Our beautifully packaged gift cards are available for any service or amount. They make the perfect present for someone special. Visit us in-studio or contact us to purchase.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Booking Form -->
+      <div class="reveal-right">
+        <div class="relative rounded-2xl overflow-hidden">
+          <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&h=900&fit=crop&q=80" alt="Salon styling station background" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-cream/95"></div>
+          </div>
+          <div class="relative p-8 lg:p-12">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-10 h-[1px] bg-gold"></div>
+              <span class="text-gold text-xs font-semibold tracking-[0.3em] uppercase font-sans">Booking</span>
+            </div>
+            <h2 class="font-serif text-3xl lg:text-4xl text-charcoal leading-tight tracking-tight mb-8">Book Your<br>Appointment</h2>
+            <form id="bookingForm" onsubmit="submitForm(event)" class="space-y-5">
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label class="text-xs font-semibold tracking-widest uppercase text-charcoal-light mb-2 block">First Name</label>
+                  <input type="text" required class="form-input w-full bg-white border border-gold-light/40 rounded-sm px-4 py-3 text-sm text-charcoal font-light transition-all" placeholder="Your name">
+                </div>
+                <div>
+                  <label class="text-xs font-semibold tracking-widest uppercase text-charcoal-light mb-2 block">Last Name</label>
+                  <input type="text" required class="form-input w-full bg-white border border-gold-light/40 rounded-sm px-4 py-3 text-sm text-charcoal font-light transition-all" placeholder="Your surname">
+                </div>
+              </div>
+              <div>
+                <label class="text-xs font-semibold tracking-widest uppercase text-charcoal-light mb-2 block">Email</label>
+                <input type="email" required class="form-input w-full bg-white border border-gold-light/40 rounded-sm px-4 py-3 text-sm text-charcoal font-light transition-all" placeholder="your@email.com">
+              </div>
+              <div>
+                <label class="text-xs font-semibold tracking-widest uppercase text-charcoal-light mb-2 block">Phone</label>
+                <input type="tel" class="form-input w-full bg-white border border-gold-light/40 rounded-sm px-4 py-3 text-sm text-charcoal font-light transition-all" placeholder="+41 ...">
+              </div>
+              <div>
+                <label class="text-xs font-semibold tracking-widest uppercase text-charcoal-light mb-2 block">Service</label>
+                <select required class="form-input w-full bg-white border border-gold-light/40 rounded-sm px-4 py-3 text-sm text-charcoal font-light transition-all appearance-none" style="background-image: url('data:image/svg+xml;utf8,<svg fill=\'%23bda57a\' viewBox=\'0 0 24 24\' xmlns=\'http://www.w3.org/2000/svg\'><path d=\'M7 10l5 5 5-5z\'/></svg>'); background-repeat: no-repeat; background-position: right 12px center; background-size: 20px;">
+                  <option value="" disabled selected>Select a service</option>
+                  <option>Manicure</option>
+                  <option>Pedicure</option>
+                  <option>Brows & Lashes</option>
+                  <option>Facial Treatment</option>
+                  <option>Hair Styling</option>
+                  <option>Makeup Artistry</option>
+                  <option>Eyelash Extensions</option>
+                  <option>Laser Hair Removal</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-semibold tracking-widest uppercase text-charcoal-light mb-2 block">Message</label>
+                <textarea rows="3" class="form-input w-full bg-white border border-gold-light/40 rounded-sm px-4 py-3 text-sm text-charcoal font-light transition-all resize-none" placeholder="Tell us about your preferences..."></textarea>
+              </div>
+              <button type="submit" class="btn-gold w-full text-sm font-semibold tracking-widest uppercase px-8 py-4 rounded-sm flex items-center justify-center gap-2">
+                <span id="formBtnText">Send Enquiry</span>
+                <span id="formBtnLoader" class="hidden"><span class="iconify animate-spin" data-icon="mdi:loading" data-width="18"></span></span>
+              </button>
+              <div id="formSuccess" class="hidden text-center py-4">
+                <span class="iconify text-gold mx-auto mb-2" data-icon="mdi:check-circle" data-width="32"></span>
+                <p class="text-charcoal font-medium text-sm">Thank you! We'll be in touch shortly.</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="bg-gold text-white">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16 lg:py-20">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+      <div class="lg:pr-6">
+        <div class="flex items-center gap-2 mb-5">
+          <span class="iconify text-white" data-icon="mdi:diamond-stone" data-width="20"></span>
+          <div class="leading-tight">
+            <span class="font-serif text-lg font-semibold tracking-tight block">Only You</span>
+            <span class="text-[8px] font-sans font-medium tracking-[0.3em] uppercase text-white/70">Beauty Studio</span>
+          </div>
+        </div>
+        <p class="font-serif italic text-sm text-white/80 leading-relaxed mb-6">Shine bright. Be unique.</p>
+        <p class="text-xs text-white/50 leading-relaxed">© 2025 Only You Beauty Studio. All rights reserved.</p>
+        <div class="flex gap-4 mt-4">
+          <a href="#" class="text-xs text-white/50 hover:text-white transition-colors underline">Privacy Policy</a>
+          <a href="#" class="text-xs text-white/50 hover:text-white transition-colors underline">Terms</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="text-xs font-semibold tracking-[0.2em] uppercase mb-6 text-white/90">Quick Links</h4>
+        <nav class="flex flex-col gap-3">
+          <a href="#hero" class="text-sm text-white/60 hover:text-white transition-colors font-light">Home</a>
+          <a href="#" onclick="openModal(event)" class="text-sm text-white/60 hover:text-white transition-colors font-light">Booking</a>
+          <a href="#about" class="text-sm text-white/60 hover:text-white transition-colors font-light">Our Story</a>
+          <a href="#contact" class="text-sm text-white/60 hover:text-white transition-colors font-light">FAQs</a>
+          <a href="#contact" class="text-sm text-white/60 hover:text-white transition-colors font-light">Contact Us</a>
+        </nav>
+      </div>
+      <div>
+        <h4 class="text-xs font-semibold tracking-[0.2em] uppercase mb-6 text-white/90">Contact</h4>
+        <div class="flex flex-col gap-4">
+          <a href="mailto:hello@onlyyou.ch" class="flex items-start gap-3 text-sm text-white/60 hover:text-white transition-colors font-light">
+            <span class="iconify mt-0.5 flex-shrink-0" data-icon="mdi:email-outline" data-width="16"></span>
+            hello@onlyyou.ch
+          </a>
+          <a href="tel:+41441234567" class="flex items-start gap-3 text-sm text-white/60 hover:text-white transition-colors font-light">
+            <span class="iconify mt-0.5 flex-shrink-0" data-icon="mdi:phone-outline" data-width="16"></span>
+            +41 44 123 45 67
+          </a>
+          <div class="flex items-start gap-3 text-sm text-white/60 font-light">
+            <span class="iconify mt-0.5 flex-shrink-0" data-icon="mdi:map-marker-outline" data-width="16"></span>
+            Bahnhofstrasse 42,<br>8001 Zürich, Switzerland
+          </div>
+        </div>
+      </div>
+      <div>
+        <h4 class="text-xs font-semibold tracking-[0.2em] uppercase mb-6 text-white/90">We're Here for You</h4>
+        <div class="space-y-2 mb-8">
+          <div class="flex justify-between text-sm">
+            <span class="text-white/60 font-light">Mon – Fri</span>
+            <span class="text-white/90 font-medium">09:00 – 20:00</span>
+          </div>
+          <div class="flex justify-between text-sm">
+            <span class="text-white/60 font-light">Saturday</span>
+            <span class="text-white/90 font-medium">09:00 – 18:00</span>
+          </div>
+          <div class="flex justify-between text-sm">
+            <span class="text-white/60 font-light">Sunday</span>
+            <span class="text-white/90 font-medium">Closed</span>
+          </div>
+        </div>
+        <div class="flex gap-3">
+          <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
+            <span class="iconify text-white" data-icon="mdi:instagram" data-width="18"></span>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
+            <span class="iconify text-white" data-icon="mdi:facebook" data-width="18"></span>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
+            <span class="iconify text-white" data-icon="mdi:whatsapp" data-width="18"></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-5 flex flex-col sm:flex-row justify-between items-center gap-3">
+      <p class="text-[11px] text-white/40 font-light">Designed By Techyora.</p>
+      <a href="#hero" class="text-[11px] text-white/40 hover:text-white/70 transition-colors font-light flex items-center gap-1">
+        Back to top <span class="iconify" data-icon="mdi:arrow-up" data-width="12"></span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== FLOATING BOOKING BUTTON (LEFT) ===================== -->
+<a href="#" onclick="openModal(event)" class="float-book-btn hidden lg:flex fixed left-6 top-1/2 -translate-y-1/2 z-30 bg-gold hover:bg-gold-dark text-white text-xs font-semibold tracking-[0.25em] uppercase px-4 py-6 rounded-sm shadow-lg transition-all duration-300 hover:shadow-xl hover:px-5 items-center gap-3">
+  <span class="iconify" data-icon="mdi:calendar-check" data-width="18" style="writing-mode: horizontal-tb;"></span>
+  Book an Appointment
+</a>
+
+<!-- ===================== FLOATING SOCIAL ICONS (BOTTOM RIGHT) ===================== -->
+<div class="social-float fixed bottom-6 right-6 z-30 flex flex-col gap-3">
+  <a href="#" class="w-11 h-11 rounded-full bg-gold text-white flex items-center justify-center shadow-lg hover:bg-gold-dark transition-all">
+    <span class="iconify" data-icon="mdi:whatsapp" data-width="20"></span>
+  </a>
+  <a href="#" class="w-11 h-11 rounded-full bg-gold text-white flex items-center justify-center shadow-lg hover:bg-gold-dark transition-all">
+    <span class="iconify" data-icon="mdi:instagram" data-width="20"></span>
+  </a>
+  <a href="#" class="w-11 h-11 rounded-full bg-gold text-white flex items-center justify-center shadow-lg hover:bg-gold-dark transition-all">
+    <span class="iconify" data-icon="mdi:facebook" data-width="20"></span>
+  </a>
+</div>
+
+<!-- ===================== MODAL / POPUP BOOKING FORM ===================== -->
+<div id="bookingModal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);">
+  <div class="modal-content bg-cream rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl">
+    <div class="p-8 lg:p-10">
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="iconify text-gold" data-icon="mdi:diamond-stone" data-width="16"></span>
+            <span class="font-serif text-xl font-semibold text-charcoal">Book Now</span>
+          </div>
+          <p class="text-xs text-charcoal-light font-light">Fill in your details and we'll confirm shortly.</p>
+        </div>
+        <button onclick="closeModal()" class="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center hover:bg-gold/20 transition-colors">
+          <span class="iconify text-charcoal" data-icon="mdi:close" data-width="20"></span>
+        </button>
+      </div>
+      <form id="modalForm" onsubmit="submitModalForm(event)" class="space-y-4">
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="text-[10px] font-semibold tracking-widest uppercase text-charcoal-light mb-1.5 block">First Name</label>
+            <input type="text" required class="form-input w-full bg-white border border-gold-light/40 rounded-sm px-4 py-3 text-sm text-charcoal font-light transition-all" placeholder="Name">
+          </div>
+          <div>
+            <label class="text-[10px] font-semibold tracking-widest uppercase text-charcoal-light mb-1.5 block">Last Name</label>
+            <input type="text" required class="form-input w-full bg-white border border-gold-light/40 rounded-sm px-4 py-3 text-sm text-charcoal font-light transition-all" placeholder="Surname">
+          </div>
+        </div>
+        <div>
+          <label class="text-[10px] font-semibold tracking-widest uppercase text-charcoal-light mb-1.5 block">Phone</label>
+          <input type="tel" required class="form-input w-full bg-white border border-gold-light/40 rounded-sm px-4 py-3 text-sm text-charcoal font-light transition-all" placeholder="+41 ...">
+        </div>
+        <div>
+          <label class="text-[10px] font-semibold tracking-widest uppercase text-charcoal-light mb-1.5 block">Service</label>
+          <select required class="form-input w-full bg-white border border-gold-light/40 rounded-sm px-4 py-3 text-sm text-charcoal font-light transition-all appearance-none" style="background-image: url('data:image/svg+xml;utf8,<svg fill=\'%23bda57a\' viewBox=\'0 0 24 24\' xmlns=\'http://www.w3.org/2000/svg\'><path d=\'M7 10l5 5 5-5z\'/></svg>'); background-repeat: no-repeat; background-position: right 12px center; background-size: 20px;">
+            <option value="" disabled selected>Select service</option>
+            <option>Manicure</option>
+            <option>Pedicure</option>
+            <option>Brows & Lashes</option>
+            <option>Facial Treatment</option>
+            <option>Hair Styling</option>
+            <option>Makeup Artistry</option>
+            <option>Eyelash Extensions</option>
+            <option>Laser Hair Removal</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-[10px] font-semibold tracking-widest uppercase text-charcoal-light mb-1.5 block">Preferred Date</label>
+          <input type="date" class="form-input w-full bg-white border border-gold-light/40 rounded-sm px-4 py-3 text-sm text-charcoal font-light transition-all">
+        </div>
+        <div>
+          <label class="text-[10px] font-semibold tracking-widest uppercase text-charcoal-light mb-1.5 block">Notes</label>
+          <textarea rows="2" class="form-input w-full bg-white border border-gold-light/40 rounded-sm px-4 py-3 text-sm text-charcoal font-light transition-all resize-none" placeholder="Any special requests..."></textarea>
+        </div>
+        <button type="submit" class="btn-gold w-full text-sm font-semibold tracking-widest uppercase px-8 py-4 rounded-sm flex items-center justify-center gap-2 mt-2">
+          <span id="modalBtnText">Confirm Booking</span>
+          <span id="modalBtnLoader" class="hidden"><span class="iconify animate-spin" data-icon="mdi:loading" data-width="18"></span></span>
+        </button>
+        <div id="modalSuccess" class="hidden text-center py-3">
+          <span class="iconify text-gold mx-auto mb-1" data-icon="mdi:check-circle" data-width="28"></span>
+          <p class="text-charcoal font-medium text-sm">Booking request sent! We'll confirm soon.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== JAVASCRIPT ===================== -->
+<script>
+const header = document.getElementById('mainHeader');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 60) {
+    header.classList.add('header-scrolled');
+    header.style.top = '0';
+  } else {
+    header.classList.remove('header-scrolled');
+    header.style.top = '32px';
+  }
+});
+
+let menuOpen = false;
+function toggleMobileMenu() {
+  menuOpen = !menuOpen;
+  const menu = document.getElementById('mobileMenu');
+  const overlay = document.getElementById('mobileOverlay');
+  const h1 = document.getElementById('ham1');
+  const h2 = document.getElementById('ham2');
+  const h3 = document.getElementById('ham3');
+  if (menuOpen) {
+    menu.classList.add('open');
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    h1.style.transform = 'rotate(45deg) translateY(4.5px)';
+    h2.style.opacity = '0';
+    h3.style.transform = 'rotate(-45deg) translateY(-4.5px)';
+    h3.style.width = '1.5rem';
+  } else {
+    menu.classList.remove('open');
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+    h1.style.transform = '';
+    h2.style.opacity = '1';
+    h3.style.transform = '';
+    h3.style.width = '1rem';
+  }
+}
+
+function openModal(e) {
+  if (e) e.preventDefault();
+  document.getElementById('bookingModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('bookingModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('bookingModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+function toggleFaq(btn) {
+  const answer = btn.nextElementSibling;
+  const icon = btn.querySelector('.faq-icon');
+  const isOpen = answer.classList.contains('open');
+  document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.faq-icon').forEach(i => i.classList.remove('open'));
+  if (!isOpen) {
+    answer.classList.add('open');
+    icon.classList.add('open');
+  }
+}
+
+function submitForm(e) {
+  e.preventDefault();
+  const text = document.getElementById('formBtnText');
+  const loader = document.getElementById('formBtnLoader');
+  const success = document.getElementById('formSuccess');
+  const btn = e.target.querySelector('button[type="submit"]');
+  text.textContent = 'Sending...';
+  loader.classList.remove('hidden');
+  btn.disabled = true;
+  setTimeout(() => {
+    text.textContent = 'Send Enquiry';
+    loader.classList.add('hidden');
+    btn.disabled = false;
+    success.classList.remove('hidden');
+    e.target.reset();
+    setTimeout(() => success.classList.add('hidden'), 4000);
+  }, 1500);
+}
+
+function submitModalForm(e) {
+  e.preventDefault();
+  const text = document.getElementById('modalBtnText');
+  const loader = document.getElementById('modalBtnLoader');
+  const success = document.getElementById('modalSuccess');
+  const btn = e.target.querySelector('button[type="submit"]');
+  text.textContent = 'Sending...';
+  loader.classList.remove('hidden');
+  btn.disabled = true;
+  setTimeout(() => {
+    text.textContent = 'Confirm Booking';
+    loader.classList.add('hidden');
+    btn.disabled = false;
+    success.classList.remove('hidden');
+    e.target.reset();
+    setTimeout(() => { success.classList.add('hidden'); closeModal(); }, 2500);
+  }, 1500);
+}
+
+function revealElements() {
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.88) el.classList.add('active');
+  });
+}
+window.addEventListener('scroll', revealElements);
+window.addEventListener('load', revealElements);
+
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const href = this.getAttribute('href');
+    if (href === '#') return;
+    const target = document.querySelector(href);
+    if (target) {
+      e.preventDefault();
+      window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 100, behavior: 'smooth' });
+    }
+  });
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { closeModal(); if (menuOpen) toggleMobileMenu(); }
+});
+</script>
+
+</body>
+</html>
